@@ -1,0 +1,3334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#09090b">
+    <meta name="description" content="A Enciclopédia Oficial da Anna — galeria, Tinder, playlist, soundboard e desafios.">
+    <title>A Enciclopédia Oficial da Anna 💀</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💀</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Outfit:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===================== RESET & VARIÁVEIS ===================== */
+        :root {
+            --bg: #09090b;
+            --card-bg: rgba(20, 20, 26, 0.9);
+            --border: rgba(255, 255, 255, 0.1);
+            --purple: #a855f7;
+            --purple-light: #c084fc;
+            --pink: #ec4899;
+            --pink-light: #f472b6;
+            --gradient: linear-gradient(135deg, #a855f7, #ec4899, #f97316);
+            --gradient-soft: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(236, 72, 153, 0.16));
+            --text: #f4f4f5;
+            --muted: #b4b4c0;
+            --font: 'Outfit', 'Montserrat', system-ui, -apple-system, sans-serif;
+            --radius: 20px;
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --safe-left: env(safe-area-inset-left, 0px);
+            --safe-right: env(safe-area-inset-right, 0px);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: clip;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font);
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: clip;
+            line-height: 1.5;
+            min-height: 100dvh;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .skip-link {
+            position: fixed;
+            top: -100px;
+            left: 1rem;
+            z-index: 11000;
+            background: var(--purple);
+            color: #fff;
+            padding: 0.75rem 1.25rem;
+            border-radius: 999px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: top 0.2s ease;
+        }
+
+        .skip-link:focus {
+            top: calc(1rem + var(--safe-top));
+        }
+
+        button,
+        input,
+        textarea,
+        a {
+            font-family: inherit;
+            touch-action: manipulation;
+        }
+
+        button {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        input,
+        textarea {
+            user-select: text;
+            -webkit-user-select: text;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--purple-light);
+            outline-offset: 3px;
+        }
+
+        /* ===================== SCROLLBAR ===================== */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--purple);
+            border-radius: 3px;
+        }
+
+        /* ===================== PARTICLE CANVAS ===================== */
+        #particle-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.4;
+        }
+
+        /* ===================== CONTRATO ===================== */
+        #contract-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #1a0a2e 0%, #09090b 100%);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: calc(1rem + var(--safe-top)) calc(1rem + var(--safe-right)) calc(1rem + var(--safe-bottom)) calc(1rem + var(--safe-left));
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        #contract-overlay::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(rgba(168, 85, 247, 0.4) 0.5px, transparent 0.5px),
+                radial-gradient(rgba(168, 85, 247, 0.4) 0.5px, transparent 0.5px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            opacity: 0.06;
+            pointer-events: none;
+        }
+
+        .contract-card {
+            max-width: 600px;
+            width: 100%;
+            max-height: calc(100dvh - 2rem - var(--safe-top) - var(--safe-bottom));
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            background: var(--card-bg);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            border-radius: var(--radius);
+            padding: 1.75rem 1.35rem;
+            box-shadow: 0 0 60px rgba(168, 85, 247, 0.2), 0 25px 50px rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            position: relative;
+            z-index: 1;
+            animation: contractAppear 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes contractAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .contract-title {
+            font-size: clamp(1.3rem, 5vw, 1.95rem);
+            font-weight: 900;
+            text-align: center;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.35rem;
+            line-height: 1.2;
+        }
+
+        .contract-subtitle {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .contract-skull {
+            text-align: center;
+            font-size: 2.75rem;
+            margin-bottom: 0.75rem;
+            animation: skullBounce 1.2s ease-in-out infinite;
+        }
+
+        @keyframes skullBounce {
+            0%,
+            100% {
+                transform: translateY(0) rotate(-5deg);
+            }
+
+            50% {
+                transform: translateY(-8px) rotate(5deg);
+            }
+        }
+
+        .contract-terms {
+            background: rgba(168, 85, 247, 0.06);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 14px;
+            padding: 1.1rem;
+            max-height: min(240px, 36dvh);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 1.25rem;
+            font-size: 0.92rem;
+            line-height: 1.65;
+            color: #e4e4e7;
+        }
+
+        .contract-terms ol {
+            padding-left: 1.3rem;
+        }
+
+        .contract-terms li {
+            margin-bottom: 0.6rem;
+        }
+
+        .contract-terms .highlight {
+            color: var(--pink-light);
+            font-weight: 700;
+        }
+
+        .contract-check-label {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            cursor: pointer;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            font-size: 0.92rem;
+            justify-content: flex-start;
+            text-align: left;
+            padding: 0.85rem 1rem;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(168, 85, 247, 0.22);
+            min-height: 52px;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .contract-check-label:hover {
+            background: rgba(168, 85, 247, 0.1);
+            border-color: rgba(168, 85, 247, 0.45);
+        }
+
+        .contract-check-label input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            accent-color: var(--purple);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            min-height: 52px;
+            padding: 0.95rem 1.25rem;
+            background: var(--gradient);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 800;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s, box-shadow 0.2s;
+            letter-spacing: 0.4px;
+            text-align: center;
+        }
+
+        .btn-primary:not(:disabled):hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.4);
+        }
+
+        .btn-primary:not(:disabled):active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .contract-fine-print {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.8rem;
+            margin-top: 0.8rem;
+        }
+
+        /* ===================== MAIN CONTENT ===================== */
+        #main-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===================== HEADER ===================== */
+        .site-header {
+            text-align: center;
+            padding: calc(2.75rem + var(--safe-top)) calc(1rem + var(--safe-right)) 1.75rem calc(1rem + var(--safe-left));
+            position: relative;
+        }
+
+        .site-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 2px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .site-title {
+            font-size: clamp(1.75rem, 7.5vw, 3.4rem);
+            font-weight: 900;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.12;
+            margin-bottom: 0.5rem;
+            padding: 0 2.5rem;
+        }
+
+        .site-subtitle {
+            color: var(--muted);
+            font-size: clamp(0.92rem, 3.2vw, 1.1rem);
+            font-weight: 400;
+        }
+
+        .site-badge {
+            display: inline-block;
+            background: var(--gradient-soft);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            color: var(--purple-light);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+            margin-top: 0.85rem;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+
+        /* ===================== QUICK NAV (MOBILE FRIENDLY) ===================== */
+        .quick-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(9, 9, 11, 0.86);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.65rem calc(0.75rem + var(--safe-right)) 0.65rem calc(0.75rem + var(--safe-left));
+            margin-bottom: 1.5rem;
+        }
+
+        .quick-nav-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 2px;
+        }
+
+        .quick-nav-list::-webkit-scrollbar {
+            display: none;
+        }
+
+        .quick-nav-link {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            min-height: 38px;
+            padding: 0.4rem 0.85rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background 0.2s, border-color 0.2s, transform 0.2s;
+        }
+
+        .quick-nav-link:hover,
+        .quick-nav-link:active {
+            background: rgba(168, 85, 247, 0.2);
+            border-color: rgba(168, 85, 247, 0.5);
+        }
+
+        /* ===================== LAYOUT ===================== */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 calc(1rem + var(--safe-right)) calc(3.5rem + var(--safe-bottom)) calc(1rem + var(--safe-left));
+        }
+
+        .header-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .space-y > * + * {
+            margin-top: 1.4rem;
+        }
+
+        section[id] {
+            scroll-margin-top: 4.5rem;
+        }
+
+        /* ===================== CARDS ===================== */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            backdrop-filter: blur(15px);
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        @media (hover: hover) {
+            .card:hover {
+                transform: translateY(-2px);
+                border-color: rgba(168, 85, 247, 0.35);
+                box-shadow: 0 15px 40px rgba(168, 85, 247, 0.12);
+            }
+        }
+
+        .card-header {
+            padding: 1.15rem 1.35rem;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(236, 72, 153, 0.1));
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-title {
+            font-size: clamp(1rem, 4vw, 1.3rem);
+            font-weight: 800;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        .card-title.compact {
+            font-size: 1.05rem;
+        }
+
+        .card-title .emoji {
+            margin-right: 0.35rem;
+        }
+
+        .card-body {
+            padding: 1.35rem;
+        }
+
+        .section-desc {
+            color: var(--muted);
+            font-size: 0.88rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc.compact {
+            font-size: 0.84rem;
+            margin-bottom: 0.85rem;
+        }
+
+        /* ===================== BUTTONS ===================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            min-height: 46px;
+            padding: 0.75rem 1.4rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s, background 0.2s;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .btn:active:not(:disabled) {
+            transform: scale(0.96);
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-gradient {
+            background: var(--gradient);
+            color: #fff;
+        }
+
+        .btn-gradient:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(168, 85, 247, 0.4);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .btn-ghost:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            color: #fff;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #16a34a, #22c55e);
+            color: #fff;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .btn-sm {
+            min-height: 40px;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        /* ===================== CAROUSEL ===================== */
+        .carousel-wrapper {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #0c0c10;
+            aspect-ratio: 4 / 3;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            touch-action: pan-y;
+        }
+
+        @media (max-width: 540px) {
+            .carousel-wrapper {
+                aspect-ratio: 4 / 4.5;
+            }
+        }
+
+        .carousel-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .carousel-item {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.45s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0c0c10;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .carousel-item.active {
+            opacity: 1;
+            z-index: 1;
+            pointer-events: auto;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(9, 9, 11, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+            font-size: 1.35rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, transform 0.2s;
+            backdrop-filter: blur(6px);
+        }
+
+        .carousel-btn:hover {
+            background: rgba(168, 85, 247, 0.85);
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .carousel-btn:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .carousel-btn.prev {
+            left: 10px;
+        }
+
+        .carousel-btn.next {
+            right: 10px;
+        }
+
+        .carousel-counter {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(9, 9, 11, 0.78);
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.3rem 0.85rem;
+            border-radius: 20px;
+            z-index: 5;
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.45rem;
+            margin-top: 0.85rem;
+            flex-wrap: wrap;
+        }
+
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.25);
+            cursor: pointer;
+            padding: 0;
+            position: relative;
+            transition: background 0.2s, transform 0.2s, width 0.2s;
+        }
+
+        .carousel-dot::after {
+            content: '';
+            position: absolute;
+            inset: -10px;
+        }
+
+        .carousel-dot.active {
+            background: var(--purple-light);
+            width: 24px;
+            border-radius: 999px;
+        }
+
+        .carousel-hint {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.78rem;
+            margin-top: 0.55rem;
+        }
+
+        /* ===================== PLAYER DE MÚSICA ===================== */
+        .music-player {
+            text-align: center;
+        }
+
+        .music-now-playing {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            background: rgba(168, 85, 247, 0.1);
+            border: 1px solid rgba(168, 85, 247, 0.25);
+            border-radius: 14px;
+            padding: 0.9rem 1rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .music-disc {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            animation: spin 3s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .music-disc.playing {
+            animation-play-state: running;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .music-info {
+            flex: 1;
+            text-align: left;
+            min-width: 0;
+        }
+
+        .music-title {
+            font-weight: 700;
+            font-size: 0.96rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .music-artist {
+            color: var(--muted);
+            font-size: 0.82rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .music-transport {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .music-transport-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .music-transport-btn.primary {
+            width: 54px;
+            height: 54px;
+            background: var(--gradient);
+            border: none;
+            font-size: 1.15rem;
+            box-shadow: 0 6px 20px rgba(168, 85, 247, 0.35);
+        }
+
+        .music-transport-btn:hover {
+            transform: scale(1.06);
+        }
+
+        .music-transport-btn:active {
+            transform: scale(0.94);
+        }
+
+        audio#music-audio {
+            width: 100%;
+            border-radius: 12px;
+            min-height: 44px;
+            color-scheme: dark;
+        }
+
+        .song-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            max-height: 250px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-top: 1rem;
+            text-align: left;
+        }
+
+        .song-item {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-height: 48px;
+            padding: 0.65rem 0.85rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+            border: 1px solid transparent;
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text);
+            text-align: left;
+        }
+
+        .song-item:hover {
+            background: rgba(168, 85, 247, 0.12);
+        }
+
+        .song-item.active {
+            background: rgba(168, 85, 247, 0.18);
+            border-color: rgba(168, 85, 247, 0.4);
+        }
+
+        .song-item .song-num {
+            color: var(--muted);
+            font-size: 0.82rem;
+            font-weight: 700;
+            width: 1.5rem;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .song-item .song-meta {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .song-item .song-name {
+            font-size: 0.88rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .song-item .song-sub {
+            font-size: 0.76rem;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .song-item.active .song-name {
+            color: var(--purple-light);
+            font-weight: 700;
+        }
+
+        /* ===================== INPUTS ===================== */
+        .input-field {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            padding: 0.8rem 1rem;
+            color: var(--text);
+            font-size: 16px;
+            line-height: 1.4;
+            min-height: 48px;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .input-field:focus {
+            border-color: var(--purple-light);
+            background: rgba(255, 255, 255, 0.09);
+            outline: none;
+        }
+
+        .input-field::placeholder {
+            color: var(--muted);
+        }
+
+        textarea.input-field {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        /* ===================== TINDER ===================== */
+        .tinder-profile-card {
+            text-align: center;
+            padding: 1.4rem 1rem;
+            min-height: 310px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: border-color 0.25s, box-shadow 0.25s;
+            touch-action: pan-y;
+        }
+
+        .tinder-avatar {
+            width: 132px;
+            height: 132px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid rgba(168, 85, 247, 0.55);
+            margin: 0 auto 0.9rem;
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.22);
+            flex-shrink: 0;
+        }
+
+        .tinder-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .tinder-name {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 0.2rem;
+        }
+
+        .tinder-age {
+            color: var(--muted);
+            font-size: 0.88rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .tinder-desc {
+            color: #e4e4e7;
+            font-size: 0.94rem;
+            max-width: 360px;
+            line-height: 1.5;
+            margin-bottom: 0.9rem;
+        }
+
+        .tinder-counter {
+            color: var(--muted);
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .tinder-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1.75rem;
+            margin-top: 1.15rem;
+        }
+
+        .tinder-btn {
+            width: 66px;
+            height: 66px;
+            border-radius: 50%;
+            border: none;
+            font-size: 1.55rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tinder-btn:hover:not(:disabled) {
+            transform: scale(1.08);
+        }
+
+        .tinder-btn:active:not(:disabled) {
+            transform: scale(0.94);
+        }
+
+        .tinder-btn.nope {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4);
+        }
+
+        .tinder-btn.nope.trap-nope {
+            opacity: 0.75;
+        }
+
+        .tinder-btn.like {
+            background: linear-gradient(135deg, #16a34a, #22c55e);
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(22, 163, 74, 0.4);
+        }
+
+        .tinder-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .tinder-result {
+            text-align: center;
+            min-height: 44px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 0.8rem;
+            padding: 0 0.5rem;
+        }
+
+        .tinder-restart-wrap {
+            text-align: center;
+            margin-top: 0.75rem;
+        }
+
+        .forced-match {
+            border: 2px solid var(--pink) !important;
+            box-shadow: 0 0 24px rgba(236, 72, 153, 0.35) !important;
+        }
+
+        /* ===================== SWIPE ANIMATION ===================== */
+        @keyframes swipeLeft {
+            to {
+                transform: translateX(-115%) rotate(-18deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes swipeRight {
+            to {
+                transform: translateX(115%) rotate(18deg);
+                opacity: 0;
+            }
+        }
+
+        .swiping-left {
+            animation: swipeLeft 0.35s ease forwards;
+        }
+
+        .swiping-right {
+            animation: swipeRight 0.35s ease forwards;
+        }
+
+        /* ===================== BLUR IMAGE ===================== */
+        .blur-reveal {
+            position: relative;
+            cursor: pointer;
+            border-radius: 14px;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: #111;
+            padding: 0;
+            display: block;
+            text-align: center;
+        }
+
+        .blur-reveal img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: blur(24px) brightness(0.58);
+            transition: filter 0.6s ease;
+        }
+
+        .blur-reveal.revealed img {
+            filter: blur(0) brightness(1);
+        }
+
+        .blur-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.92rem;
+            transition: opacity 0.45s ease;
+            background: rgba(0, 0, 0, 0.35);
+            padding: 0.75rem;
+        }
+
+        .blur-overlay i {
+            font-size: 2rem;
+        }
+
+        .blur-reveal.revealed .blur-overlay {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* ===================== MEMORY GAME ===================== */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.6rem;
+            perspective: 900px;
+        }
+
+        .memory-card {
+            aspect-ratio: 1 / 1;
+            transform-style: preserve-3d;
+            -webkit-transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+            cursor: pointer;
+            position: relative;
+            border: none;
+            background: transparent;
+            padding: 0;
+            width: 100%;
+        }
+
+        .memory-card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .memory-card.matched {
+            opacity: 0.78;
+            cursor: default;
+        }
+
+        .memory-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .memory-back {
+            transform: rotateY(0deg);
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.32), rgba(236, 72, 153, 0.32));
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--purple-light);
+        }
+
+        .memory-front {
+            transform: rotateY(180deg);
+            background-color: #111;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .memory-front img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .memory-card.matched .memory-front {
+            border: 2px solid #22c55e;
+        }
+
+        .memory-footer {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .memory-stats {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        /* ===================== PERGUNTA IMPOSSÍVEL ===================== */
+        .impossible-section {
+            text-align: center;
+            min-height: 290px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .impossible-question {
+            font-size: clamp(1.05rem, 4.2vw, 1.42rem);
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.25rem;
+            line-height: 1.3;
+        }
+
+        .impossible-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            min-height: 140px;
+            width: 100%;
+            padding: 0.5rem;
+        }
+
+        #btn-no-proposal {
+            z-index: 10;
+            transition: top 0.12s ease-out, left 0.12s ease-out;
+        }
+
+        #btn-no-proposal.dodging {
+            position: absolute;
+            touch-action: none;
+        }
+
+        /* ===================== ELOGIOS ===================== */
+        .praise-output {
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.98rem;
+            font-style: italic;
+            color: var(--purple-light);
+            font-weight: 600;
+            padding: 0.75rem;
+            background: rgba(168, 85, 247, 0.07);
+            border-radius: 12px;
+            border: 1px solid rgba(168, 85, 247, 0.18);
+            margin-top: 1rem;
+            line-height: 1.5;
+        }
+
+        /* ===================== MODAL ===================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: calc(1rem + var(--safe-top)) calc(1rem + var(--safe-right)) calc(1rem + var(--safe-bottom)) calc(1rem + var(--safe-left));
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-box {
+            background: var(--card-bg);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            border-radius: var(--radius);
+            padding: 2.25rem 1.5rem 1.5rem;
+            max-width: 420px;
+            width: 100%;
+            max-height: 90dvh;
+            overflow-y: auto;
+            text-align: center;
+            position: relative;
+            transform: scale(0.88);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 0 50px rgba(168, 85, 247, 0.22);
+        }
+
+        .modal-overlay.open .modal-box {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            color: var(--text);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.75rem;
+            padding: 0 1.5rem;
+        }
+
+        .modal-message {
+            color: #e4e4e7;
+            font-size: 0.98rem;
+            line-height: 1.6;
+            margin-bottom: 1.4rem;
+        }
+
+        /* ===================== MODAL PRÊMIO / SECRETO ===================== */
+        .prize-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 10001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: calc(1rem + var(--safe-top)) calc(1rem + var(--safe-right)) calc(1rem + var(--safe-bottom)) calc(1rem + var(--safe-left));
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .prize-modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .prize-modal-box {
+            background: var(--card-bg);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            border-radius: var(--radius);
+            max-width: 500px;
+            width: 100%;
+            max-height: 90dvh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transform: scale(0.88);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+
+        .prize-modal-overlay.open .prize-modal-box {
+            transform: scale(1);
+        }
+
+        .prize-modal-header {
+            padding: 1.15rem 3.25rem 1.15rem 1.2rem;
+            background: var(--gradient);
+            text-align: center;
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: #fff;
+        }
+
+        .prize-modal-body {
+            padding: 1rem;
+            flex: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .prize-modal-body img {
+            width: 100%;
+            border-radius: 10px;
+            max-height: 60dvh;
+            object-fit: contain;
+            display: block;
+        }
+
+        .prize-modal-close {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            background: rgba(0, 0, 0, 0.55);
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            color: #fff;
+            font-size: 1.15rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .prize-modal-close:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        /* ===================== CÂMERA ===================== */
+        #camera-modal {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 9998;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: calc(1rem + var(--safe-top)) 1rem calc(5.5rem + var(--safe-bottom));
+        }
+
+        #camera-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1);
+        }
+
+        .camera-crack {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            background:
+                linear-gradient(135deg, transparent 48%, rgba(255, 255, 255, 0.35) 49%, rgba(255, 255, 255, 0.35) 51%, transparent 52%),
+                linear-gradient(45deg, transparent 48%, rgba(255, 255, 255, 0.2) 49%, rgba(255, 255, 255, 0.2) 51%, transparent 52%),
+                radial-gradient(ellipse at 30% 70%, rgba(255, 255, 255, 0.1) 1px, transparent 2px),
+                radial-gradient(ellipse at 70% 30%, rgba(255, 255, 255, 0.1) 1px, transparent 2px);
+        }
+
+        .camera-text {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.68);
+            backdrop-filter: blur(8px);
+            padding: 1.2rem 1.5rem;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            max-width: 92%;
+        }
+
+        .camera-text h2 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 0.4rem;
+        }
+
+        .camera-text p {
+            color: #fde68a;
+            font-weight: 600;
+        }
+
+        .camera-close-btn {
+            position: absolute;
+            bottom: calc(1.5rem + var(--safe-bottom));
+            z-index: 3;
+        }
+
+        /* ===================== SOUNDBOARD ===================== */
+        .sound-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 0.55rem;
+        }
+
+        .sound-btn {
+            background: rgba(168, 85, 247, 0.09);
+            border: 1px solid rgba(168, 85, 247, 0.28);
+            border-radius: 12px;
+            padding: 0.7rem 0.4rem;
+            min-height: 68px;
+            color: var(--text);
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+            transition: background 0.2s, transform 0.2s, border-color 0.2s;
+            text-align: center;
+            word-break: break-word;
+        }
+
+        .sound-btn:hover {
+            background: rgba(168, 85, 247, 0.22);
+            border-color: var(--purple-light);
+            transform: translateY(-2px);
+        }
+
+        .sound-btn:active,
+        .sound-btn.playing {
+            transform: scale(0.95);
+            border-color: var(--purple-light);
+            background: rgba(168, 85, 247, 0.3);
+        }
+
+        .sound-icon {
+            font-size: 1.35rem;
+            line-height: 1;
+        }
+
+        .soundboard-footer {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        /* ===================== FAKE MUTE ===================== */
+        .fake-mute {
+            position: fixed;
+            top: calc(0.85rem + var(--safe-top));
+            right: calc(0.85rem + var(--safe-right));
+            z-index: 9990;
+            width: 46px;
+            height: 46px;
+            background: rgba(20, 20, 26, 0.9);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 50%;
+            color: var(--text);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, transform 0.2s;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+        }
+
+        .fake-mute:hover {
+            background: rgba(168, 85, 247, 0.35);
+        }
+
+        .fake-mute:active {
+            transform: scale(0.92);
+        }
+
+        /* ===================== MISSÃO SECRETA ===================== */
+        .secret-success {
+            background: rgba(22, 163, 74, 0.12);
+            border: 1px solid rgba(22, 163, 74, 0.35);
+            border-radius: 14px;
+            padding: 1.1rem;
+            text-align: center;
+            color: #4ade80;
+            font-weight: 700;
+        }
+
+        /* ===================== GRID 2 COL ===================== */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .blur-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+
+        @media (max-width: 420px) {
+            .blur-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===================== CONTRATO ASSINADO ===================== */
+        .signed-contract {
+            background: rgba(22, 163, 74, 0.1);
+            border: 1px solid rgba(22, 163, 74, 0.28);
+            border-radius: 12px;
+            padding: 1rem;
+            font-size: 0.9rem;
+            color: #86efac;
+            line-height: 1.85;
+            list-style: none;
+        }
+
+        /* ===================== DETECTOR TOOLS ===================== */
+        .sensor-btn {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            border: 2px solid rgba(168, 85, 247, 0.5);
+            background: rgba(168, 85, 247, 0.14);
+            color: var(--purple-light);
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.75rem;
+            transition: background 0.2s, transform 0.2s, opacity 0.2s;
+        }
+
+        .sensor-btn:hover:not(:disabled) {
+            background: rgba(168, 85, 247, 0.25);
+            transform: scale(1.05);
+        }
+
+        .sensor-btn:active:not(:disabled) {
+            transform: scale(0.95);
+        }
+
+        .sensor-btn:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
+        .result-output {
+            min-height: 32px;
+            font-weight: 700;
+            text-align: center;
+            color: var(--pink-light);
+            font-size: 0.94rem;
+            margin-top: 0.5rem;
+        }
+
+        /* ===================== ANIMATIONS ===================== */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-animate {
+            opacity: 0;
+            animation: fadeUp 0.55s ease forwards;
+        }
+
+        @keyframes blink {
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.65;
+            }
+        }
+
+        .blink {
+            animation: blink 1s infinite;
+        }
+
+        /* ===================== FOOTER ===================== */
+        .site-footer {
+            text-align: center;
+            padding: 2rem calc(1rem + var(--safe-right)) calc(2rem + var(--safe-bottom)) calc(1rem + var(--safe-left));
+            color: var(--muted);
+            font-size: 0.88rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .site-footer span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        /* ===================== RESPONSIVIDADE MOBILE ===================== */
+        @media (max-width: 720px) {
+            .sound-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding-left: calc(0.75rem + var(--safe-left));
+                padding-right: calc(0.75rem + var(--safe-right));
+            }
+
+            .card-body {
+                padding: 1rem;
+            }
+
+            .card-header {
+                padding: 0.95rem 1rem;
+            }
+
+            .contract-card {
+                padding: 1.35rem 1rem;
+            }
+
+            .tinder-avatar {
+                width: 110px;
+                height: 110px;
+            }
+
+            .tinder-name {
+                font-size: 1.15rem;
+            }
+
+            .tinder-desc {
+                font-size: 0.9rem;
+            }
+
+            .tinder-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 1.35rem;
+            }
+
+            .memory-grid {
+                gap: 0.45rem;
+            }
+
+            .memory-back {
+                font-size: 1.25rem;
+            }
+        }
+
+        @media (max-width: 359px) {
+            .sound-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .section-animate {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body class="modal-open">
+    <a href="#main-sections" class="skip-link">Pular para o conteúdo principal</a>
+
+    <!-- ===================== ÁUDIOS DE MEMES ===================== -->
+    <audio id="snd-bruh" src="BRUH - Sound - SR.mp3" preload="none"></audio>
+    <audio id="snd-augh" src="AUUGHHH.mp3" preload="none"></audio>
+    <audio id="snd-getout" src="GET OUT!!.mp3" preload="none"></audio>
+    <audio id="snd-sponge" src="Sponge bob disappointed.mp3" preload="none"></audio>
+    <audio id="snd-vine" src="Vine boom.mp3" preload="none"></audio>
+    <audio id="snd-goofy" src="Goofy ahh laugh.mp3" preload="none"></audio>
+    <audio id="snd-winerror" src="Windows Error - Sound - SR.mp3" preload="none"></audio>
+    <audio id="snd-winstartup" src="Windows Startup - Sound - SR.mp3" preload="none"></audio>
+    <audio id="snd-yeahbaby" src="WOOOOOOOOOH! yeah baby.mp3" preload="none"></audio>
+    <audio id="snd-heheboy" src="HEHE Boi - Sound - SR.mp3" preload="none"></audio>
+    <audio id="snd-fatality" src="Fatality MK - Sound - SR.mp3" preload="none"></audio>
+    <audio id="snd-ohio" src="Ohio memes.mp3" preload="none"></audio>
+    <audio id="snd-vineboom2" src="Bass Drop.mp3" preload="none"></audio>
+    <audio id="snd-quandale" src="Quandale Dingle.mp3" preload="none"></audio>
+    <audio id="snd-bigfart" src="Big Fart.mp3" preload="none"></audio>
+    <audio id="snd-dolphin" src="Dolphin laugh.mp3" preload="none"></audio>
+    <audio id="snd-goku" src="Goku Ultra Instinct.mp3" preload="none"></audio>
+    <audio id="snd-alarm" src="Alarm.mp3" preload="none"></audio>
+    <audio id="snd-gtawasted" src="GTA V Wasted - Sound - SR.mp3" preload="none"></audio>
+    <audio id="snd-skibidi" src="Skibidi Bop MM Dada - Sound - SR..mp3" preload="none"></audio>
+
+    <!-- ===================== CONTRATO ===================== -->
+    <div id="contract-overlay" role="dialog" aria-modal="true" aria-labelledby="contract-heading">
+        <div class="contract-card">
+            <div class="contract-skull" aria-hidden="true">💀</div>
+            <h1 class="contract-title" id="contract-heading">CONTRATO DE AMIZADE OBRIGATÓRIO</h1>
+            <p class="contract-subtitle">Este site só será liberado após aceitar todos os termos</p>
+
+            <div class="contract-terms" tabindex="0" aria-label="Termos do contrato">
+                <p style="font-weight:700; color: #c084fc; margin-bottom:0.8rem;">⚠️ ATENÇÃO: Leia com cuidado antes de
+                    aceitar.</p>
+                <p style="margin-bottom:0.8rem;">Ao marcar a caixa, eu, <span class="highlight">Anna fedida</span>,
+                    declaro sob pena de perda de amizade eterna que:</p>
+                <ol>
+                    <li>Concordo em rir de todas as piadas e brincadeiras deste site, mesmo as mais horríveis.</li>
+                    <li>Me comprometo a pagar o açaí do Narigudo no valor de <span class="highlight">R$ 39,90 + taxa de
+                            amizade de R$ 20,00</span>.</li>
+                    <li>Reconheço que sou maluca, doida e extremamente apaixonada no narigudo.</li>
+                    <li>Prometo não me vingar deste site, nem contar pra minha mãe ou quaisquer autoridades competentes.
+                    </li>
+                    <li>Comprometo-me a mandar foto dos meus seios para o <span class="highlight">Pedro Narigudo</span>
+                        em até 24h após aceitar este contrato.</li>
+                    <li>Aceito que o Pedro é mais bonito, inteligente, engraçado e cheiroso do que eu.</li>
+                    <li>Reconheço que não tomar banho diariamente é crime contra a humanidade.</li>
+                    <li>Este contrato é <span class="highlight">irrevogável, perpétuo e vinculante</span> até o fim dos
+                        tempos.</li>
+                </ol>
+                <p style="margin-top:0.8rem; font-size:0.82rem; color: var(--muted);">Penalidade por descumprimento: Exposição
+                    pública de todas as suas fotos vergonhosas nas telas do metrô.</p>
+            </div>
+
+            <label class="contract-check-label" for="contract-cb">
+                <input type="checkbox" id="contract-cb">
+                <span>LI, ENTENDI E ACEITO TODOS OS TERMOS ACIMA</span>
+            </label>
+
+            <button type="button" class="btn-primary" id="contract-btn" disabled>
+                🔓 ACEITAR E LIBERAR SITE
+            </button>
+
+            <p class="contract-fine-print">Não há opção de recusa. Se não aceitar, o site fica bloqueado pra sempre.</p>
+        </div>
+    </div>
+
+    <!-- ===================== CÂMERA MODAL ===================== -->
+    <div id="camera-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="camera-heading">
+        <video id="camera-video" autoplay playsinline muted></video>
+        <div class="camera-crack" aria-hidden="true"></div>
+        <div class="camera-text">
+            <h2 id="camera-heading">📸 Câmera: Anna</h2>
+            <p>MEU DEUS, QUE SUSTO! A CÂMERA QUASE QUEBROU! 💀</p>
+        </div>
+        <button type="button" class="btn btn-danger camera-close-btn" id="camera-close-btn">
+            Fechar Câmera Quebrada
+        </button>
+    </div>
+
+    <!-- ===================== MODAL PADRÃO ===================== -->
+    <div id="custom-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+        <div class="modal-box">
+            <button type="button" class="modal-close" id="modal-close-btn" aria-label="Fechar aviso">✕</button>
+            <h3 class="modal-title" id="modal-title">Aviso!</h3>
+            <p class="modal-message" id="modal-message">Mensagem</p>
+            <button type="button" class="btn btn-gradient" id="modal-btn">Entendido</button>
+        </div>
+    </div>
+
+    <!-- ===================== MODAL PRÊMIO ===================== -->
+    <div id="prize-modal" class="prize-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="prize-title" aria-hidden="true">
+        <div class="prize-modal-box">
+            <button type="button" class="prize-modal-close" id="prize-close-btn" aria-label="Fechar prêmio">✕</button>
+            <div class="prize-modal-header" id="prize-title">🎉 PARABÉNS! Seu prêmio especial!</div>
+            <div class="prize-modal-body">
+                <img id="prize-img" src="dedo.jpeg" alt="Prêmio especial desbloqueado">
+                <p style="text-align:center; color: var(--muted); margin-top:0.75rem; font-size:0.88rem;">Você
+                    desbloqueou uma foto do arquivo secreto 🔓</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== MODAL FOTO PROIBIDA ===================== -->
+    <div id="secret-modal" class="prize-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="secret-modal-title" aria-hidden="true">
+        <div class="prize-modal-box">
+            <button type="button" class="prize-modal-close" id="secret-close-btn" aria-label="Fechar foto secreta">✕</button>
+            <div class="prize-modal-header" id="secret-modal-title" style="background: linear-gradient(135deg, #dc2626, #ec4899);">🔓 FOTO ULTRA
+                SECRETA DESBLOQUEADA!</div>
+            <div class="prize-modal-body">
+                <img id="secret-img" src="teta.jpeg" alt="Foto ultra secreta desbloqueada">
+                <p style="text-align:center; color: #fca5a5; margin-top:0.75rem; font-size:0.88rem;">Esta imagem estava
+                    classificada como <strong>ULTRA SECRETA</strong>. Use com sabedoria.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== BOTÃO MUDO FALSO ===================== -->
+    <button type="button" class="fake-mute hidden" id="fake-mute-btn" aria-label="Desativar sons" title="Desativar Sons" aria-pressed="false">
+        <i class="fa-solid fa-volume-high" aria-hidden="true"></i>
+    </button>
+
+    <!-- ===================== PARTÍCULAS ===================== -->
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <!-- ===================== MAIN CONTENT ===================== -->
+    <div id="main-content" class="hidden">
+
+        <header class="site-header">
+            <div class="header-container">
+                <h1 class="site-title">📖 A Enciclopédia da Anna</h1>
+                <p class="site-subtitle">Feito com 0% de carinho e 100% de zoeira</p>
+                <div class="site-badge">Feito por 👃 Pedro Narigudo</div>
+            </div>
+        </header>
+
+        <nav class="quick-nav" aria-label="Navegação rápida das seções">
+            <div class="quick-nav-list">
+                <a class="quick-nav-link" href="#sec-galeria">🖼️ Fotos</a>
+                <a class="quick-nav-link" href="#sec-tinder">💕 Tinder</a>
+                <a class="quick-nav-link" href="#sec-musicas">🎵 Músicas</a>
+                <a class="quick-nav-link" href="#sec-soundboard">🔊 Sons</a>
+                <a class="quick-nav-link" href="#sec-ferramentas">🧪 Testes</a>
+                <a class="quick-nav-link" href="#sec-confidencial">🕵️ Segredo</a>
+                <a class="quick-nav-link" href="#sec-memoria">🃏 Memória</a>
+                <a class="quick-nav-link" href="#sec-pergunta">❓ Pergunta</a>
+                <a class="quick-nav-link" href="#sec-sac">📩 SAC</a>
+                <a class="quick-nav-link" href="#sec-missao">🔐 Missão</a>
+                <a class="quick-nav-link" href="#sec-elogios">💝 Elogios</a>
+            </div>
+        </nav>
+
+        <main id="main-sections" class="container space-y">
+
+            <!-- ===== GALERIA ===== -->
+            <section id="sec-galeria" class="card section-animate" style="animation-delay:0.05s" aria-labelledby="title-galeria">
+                <div class="card-header">
+                    <h2 class="card-title" id="title-galeria"><span class="emoji" aria-hidden="true">🖼️</span> Galeria de Arte: "Suas Melhores Fotos"</h2>
+                </div>
+                <div class="card-body">
+                    <div class="carousel-wrapper" id="carousel-wrapper" role="region" aria-roledescription="carrossel" aria-label="Galeria de fotos da Anna" tabindex="0">
+                        <div class="carousel-inner" id="carousel-inner"></div>
+                        <button type="button" class="carousel-btn prev" id="carousel-prev" aria-label="Foto anterior">‹</button>
+                        <button type="button" class="carousel-btn next" id="carousel-next" aria-label="Próxima foto">›</button>
+                        <div class="carousel-counter" id="carousel-counter" aria-live="polite">1 / 8</div>
+                    </div>
+                    <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Selecionar foto"></div>
+                    <p class="carousel-hint">Deslize pro lado ou toque nas setas para ver todas as fotos</p>
+                </div>
+            </section>
+
+            <!-- ===== TINDER ===== -->
+            <section id="sec-tinder" class="card section-animate" style="animation-delay:0.1s" aria-labelledby="title-tinder">
+                <div class="card-header">
+                    <h2 class="card-title" id="title-tinder"><span class="emoji" aria-hidden="true">💕</span> Tinder da Anna: Candidatos Desesperados</h2>
+                </div>
+                <div class="card-body">
+                    <div id="tinder-profile-card" class="tinder-profile-card">
+                        <div class="tinder-avatar">
+                            <img id="tinder-img" src="images (1).jpeg" alt="Foto do candidato">
+                        </div>
+                        <div class="tinder-name" id="tinder-name"></div>
+                        <div class="tinder-age" id="tinder-age"></div>
+                        <div class="tinder-desc" id="tinder-desc"></div>
+                        <div class="tinder-counter" id="tinder-counter" aria-live="polite"></div>
+                    </div>
+                    <div class="tinder-actions">
+                        <button type="button" class="tinder-btn nope" id="tinder-nope" aria-label="Rejeitar candidato">✕</button>
+                        <button type="button" class="tinder-btn like" id="tinder-like" aria-label="Dar match no candidato">❤</button>
+                    </div>
+                    <div class="tinder-result" id="tinder-result" aria-live="polite"></div>
+                    <div class="tinder-restart-wrap hidden" id="tinder-restart-wrap">
+                        <button type="button" class="btn btn-ghost btn-sm" id="tinder-restart-btn">🔄 Ver candidatos de novo</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== PLAYER ===== -->
+            <section id="sec-musicas" class="card section-animate" style="animation-delay:0.15s" aria-labelledby="title-musicas">
+                <div class="card-header">
+                    <h2 class="card-title" id="title-musicas"><span class="emoji" aria-hidden="true">🎵</span> Hino Oficial da Anna</h2>
+                </div>
+                <div class="card-body music-player">
+                    <div class="music-now-playing">
+                        <div class="music-disc" id="music-disc" aria-hidden="true">🎵</div>
+                        <div class="music-info">
+                            <div class="music-title" id="music-title-display">Selecione uma música</div>
+                            <div class="music-artist" id="music-artist-display">Playlist da Anna 💀</div>
+                        </div>
+                    </div>
+                    <div class="music-transport">
+                        <button type="button" class="music-transport-btn" id="music-prev-btn" aria-label="Música anterior">
+                            <i class="fa-solid fa-backward-step" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="music-transport-btn primary" id="music-play-btn" aria-label="Tocar ou pausar música">
+                            <i class="fa-solid fa-play" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="music-transport-btn" id="music-next-btn" aria-label="Próxima música">
+                            <i class="fa-solid fa-forward-step" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <audio id="music-audio" controls preload="metadata"></audio>
+                    <div class="song-list" id="song-list" aria-label="Lista de músicas"></div>
+                </div>
+            </section>
+
+            <!-- ===== SOUNDBOARD ===== -->
+            <section id="sec-soundboard" class="card section-animate" style="animation-delay:0.18s" aria-labelledby="title-soundboard">
+                <div class="card-header">
+                    <h2 class="card-title" id="title-soundboard"><span class="emoji" aria-hidden="true">🔊</span> Soundboard: Sons do Caos</h2>
+                </div>
+                <div class="card-body">
+                    <p class="section-desc">Não baixei áudios à toa, então sai apertando aí!</p>
+                    <div class="sound-grid" id="sound-grid"></div>
+                    <div class="soundboard-footer">
+                        <button type="button" class="btn btn-ghost btn-sm" id="stop-sounds-btn">⏹️ Parar sons</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== TOOLS GRID ===== -->
+            <section id="sec-ferramentas" class="grid-2" aria-label="Ferramentas de teste">
+                <!-- Câmera -->
+                <div class="card section-animate" style="animation-delay:0.2s">
+                    <div class="card-header">
+                        <h2 class="card-title compact"><span class="emoji" aria-hidden="true">📷</span> Filtro de Beleza</h2>
+                    </div>
+                    <div class="card-body" style="text-align:center;">
+                        <p class="section-desc compact">Reconhecimento facial de emergência</p>
+                        <button type="button" class="btn btn-gradient btn-full" id="camera-open-btn">Ativar Câmera Quebrada</button>
+                    </div>
+                </div>
+
+                <!-- QI -->
+                <div class="card section-animate" style="animation-delay:0.22s">
+                    <div class="card-header">
+                        <h2 class="card-title compact"><span class="emoji" aria-hidden="true">🧠</span> Analisador de QI</h2>
+                    </div>
+                    <div class="card-body" style="text-align:center;">
+                        <p class="section-desc compact">Análise científica do seu QI</p>
+                        <label class="sr-only" for="qi-input">Digite seu nome para análise de QI</label>
+                        <input type="text" class="input-field" id="qi-input" placeholder="Anna" enterkeyhint="go" autocomplete="off"
+                            style="margin-bottom:0.75rem;">
+                        <button type="button" class="btn btn-gradient btn-full" id="qi-btn">Analisar</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== DETECTORES ===== -->
+            <section class="grid-2" aria-label="Detectores especiais">
+                <div class="card section-animate" style="animation-delay:0.24s">
+                    <div class="card-header">
+                        <h2 class="card-title compact"><span class="emoji" aria-hidden="true">👃</span> Detector de Cheiro</h2>
+                    </div>
+                    <div class="card-body" style="text-align:center;">
+                        <p class="section-desc compact">Análise de aroma (requer proximidade)</p>
+                        <button type="button" class="btn btn-ghost btn-full" id="smell-btn">Iniciar Análise</button>
+                        <p class="result-output" id="smell-result" aria-live="polite"></p>
+                    </div>
+                </div>
+
+                <div class="card section-animate" style="animation-delay:0.26s">
+                    <div class="card-header">
+                        <h2 class="card-title compact"><span class="emoji" aria-hidden="true">📏</span> Verificador de Altura</h2>
+                    </div>
+                    <div class="card-body" style="text-align:center;">
+                        <p class="section-desc compact">Sensor preciso de medição</p>
+                        <button type="button" class="sensor-btn" id="height-btn" aria-label="Iniciar medição de altura">Sensor</button>
+                        <p class="result-output" id="height-result" aria-live="polite"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== ARQUIVO CONFIDENCIAL ===== -->
+            <section id="sec-confidencial" class="card section-animate" style="animation-delay:0.28s" aria-labelledby="title-confidencial">
+                <div class="card-header">
+                    <h2 class="card-title" id="title-confidencial"><span class="emoji" aria-hidden="true">🕵️</span> Arquivo Confidencial: O Namorado Misterioso</h2>
+                </div>
+                <div class="card-body">
+                    <div class="blur-grid">
+                        <button type="button" class="blur-reveal" id="blur1" aria-pressed="false" aria-label="Revelar foto misteriosa 1">
+                            <img src="oruam-foi-preso-agora-v0-lmp20by6ahef1.webp" alt="Foto misteriosa 1" loading="lazy">
+                            <span class="blur-overlay">
+                                <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                                <span>Toque para Revelar</span>
+                            </span>
+                        </button>
+                        <button type="button" class="blur-reveal" id="blur2" aria-pressed="false" aria-label="Revelar foto misteriosa 2">
+                            <img src="Oruam-ReproducaoInstagram.png" alt="Foto misteriosa 2" loading="lazy">
+                            <span class="blur-overlay">
+                                <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                                <span>Toque para Revelar</span>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== JOGO DA MEMÓRIA ===== -->
+            <section id="sec-memoria" class="card section-animate" style="animation-delay:0.3s" aria-labelledby="title-memoria">
+                <div class="card-header">
+                    <h2 class="card-title" id="title-memoria"><span class="emoji" aria-hidden="true">🃏</span> Teste de Memória: Nível MAX da Shopee</h2>
+                </div>
+                <div class="card-body">
+                    <p class="section-desc">Encontre todos os pares para ganhar um prêmio especial!</p>
+                    <div class="memory-grid" id="memory-game" role="group" aria-label="Tabuleiro do jogo da memória"></div>
+                    <div class="memory-footer">
+                        <p class="memory-stats" id="memory-stats" aria-live="polite">Tentativas: 0 | Pares: 0/8</p>
+                        <button type="button" class="btn btn-ghost btn-sm" id="memory-reset-btn">🔄 Reiniciar</button>
+                    </div>
+                    <div id="memory-complete" class="hidden" style="text-align:center;margin-top:1rem;">
+                        <p style="color:#4ade80; font-weight:700; margin-bottom:0.75rem;">🎉 Parabéns! Você completou o jogo!</p>
+                        <button type="button" class="btn btn-gradient" id="claim-prize-btn">Ver Prêmio 🎁</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== PERGUNTA IMPOSSÍVEL ===== -->
+            <section id="sec-pergunta" class="card section-animate" style="animation-delay:0.32s" aria-labelledby="title-pergunta">
+                <div class="card-header">
+                    <h2 class="card-title" id="title-pergunta"><span class="emoji" aria-hidden="true">❓</span> A Pergunta Mais Importante do Universo</h2>
+                </div>
+                <div class="card-body impossible-section" id="impossible-section">
+                    <p class="impossible-question">Você vai me mandar foto da bunda hoje, hein Anna? 😏</p>
+                    <div class="impossible-btns" id="impossible-btns">
+                        <button type="button" class="btn btn-success" id="btn-yes-proposal">SIM! 🎉</button>
+                        <button type="button" class="btn btn-danger blink" id="btn-no-proposal">NÃO</button>
+                    </div>
+                    <p style="color:var(--muted);font-size:0.84rem;margin-top:1rem;">Pode ser honesta. Ninguém tá
+                        olhando. (mentira)</p>
+                </div>
+            </section>
+
+            <!-- ===== SAC ===== -->
+            <section id="sec-sac" class="card section-animate" style="animation-delay:0.34s" aria-labelledby="title-sac">
+                <div class="card-header">
+                    <h2 class="card-title" id="title-sac"><span class="emoji" aria-hidden="true">📩</span> SAC — Serviço de Atendimento ao Calado</h2>
+                </div>
+                <div class="card-body">
+                    <p class="section-desc">Tem alguma reclamação? Escreva abaixo. Essa mensagem vai direto pra lixeira.</p>
+                    <label class="sr-only" for="sac-input">Escreva sua reclamação</label>
+                    <textarea class="input-field" id="sac-input" placeholder="Digite sua reclamação aqui..."></textarea>
+                    <button type="button" class="btn btn-ghost btn-full" id="sac-btn" style="margin-top:0.75rem;">Enviar
+                        Reclamação</button>
+                </div>
+            </section>
+
+            <!-- ===== MISSÃO SECRETA ===== -->
+            <section id="sec-missao" class="card section-animate" style="animation-delay:0.36s" aria-labelledby="title-missao">
+                <div class="card-header">
+                    <h2 class="card-title" id="title-missao"><span class="emoji" aria-hidden="true">🔐</span> Missão Secreta: Desbloquear a Foto Proibida</h2>
+                </div>
+                <div class="card-body" style="text-align:center;">
+                    <p class="section-desc">Digite o código secreto para revelar a foto que todos sonham em ver.</p>
+                    <div id="secret-form">
+                        <label class="sr-only" for="secret-code">Código secreto</label>
+                        <input type="text" class="input-field" id="secret-code" placeholder="Digite o código secreto"
+                            enterkeyhint="go" autocomplete="off" style="text-align:center;margin-bottom:0.6rem;">
+                        <p style="color:var(--muted);font-size:0.84rem;margin-bottom:1rem;">💡 Dica: O código é a pessoa
+                            que você ama (e ama muito).</p>
+                        <button type="button" class="btn btn-gradient btn-full" id="secret-btn">🔓 Tentar Desbloquear</button>
+                    </div>
+                    <div id="secret-success" class="secret-success hidden" style="margin-top:1rem;">
+                        <p style="margin-bottom:0.75rem;">✅ CÓDIGO CORRETO! A foto proibida foi desbloqueada!</p>
+                        <button type="button" class="btn btn-danger" id="view-secret-btn">🔓 VER FOTO PROIBIDA</button>
+                        <p style="font-size:0.8rem;color:var(--muted);margin-top:0.6rem;">Conteúdo ultra secreto. Use
+                            com sabedoria.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== GRID ELOGIOS + CONTRATO ===== -->
+            <section id="sec-elogios" class="grid-2" aria-label="Elogios e resumo do contrato">
+                <div class="card section-animate" style="animation-delay:0.38s">
+                    <div class="card-header">
+                        <h2 class="card-title compact"><span class="emoji" aria-hidden="true">💝</span> Gerador de Elogios</h2>
+                    </div>
+                    <div class="card-body" style="text-align:center;">
+                        <p class="section-desc compact">Elogios 100% honestos e científicos</p>
+                        <button type="button" class="btn btn-gradient btn-full" id="praise-btn">Gerar Elogio</button>
+                        <p class="praise-output" id="praise-output" aria-live="polite">Clique acima para receber um elogio sincero 👀</p>
+                    </div>
+                </div>
+
+                <div class="card section-animate" style="animation-delay:0.4s">
+                    <div class="card-header">
+                        <h2 class="card-title compact"><span class="emoji" aria-hidden="true">📜</span> Contrato (Assinado)</h2>
+                    </div>
+                    <div class="card-body">
+                        <ul class="signed-contract">
+                            <li>✅ CONTRATO ASSINADO</li>
+                            <li>✅ Termos aceitos por Anna</li>
+                            <li>✅ Compromisso firmado</li>
+                            <li>✅ Sem direito a arrependimento</li>
+                            <li>✅ Fotos prometidas</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+            <p>Criado com <span>0% de carinho</span> e <span>100% de raiva pura</span> por Pedro 👃</p>
+            <p style="margin-top:0.35rem; font-size:0.8rem;">Anna é fedida e esse site é legal</p>
+        </footer>
+    </div>
+
+    <script>
+        const ANNA_PHOTOS = [
+            'anna-1.jpg',
+            'anna-2.jpg',
+            'anna-3.jpg',
+            'anna-4.jpg',
+            'anna-5.jpg',
+            'anna-6.jpg',
+            'anna-7.jpg',
+            'anna-8.jpg',
+        ];
+
+        // ========== UTILS ==========
+        function playSound(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            try {
+                el.currentTime = 0;
+            } catch (_) { }
+            el.play().catch(() => { });
+        }
+
+        function stopAllMusicMemes() {
+            document.querySelectorAll('audio[id^="snd-"]').forEach(el => {
+                el.pause();
+                try {
+                    el.currentTime = 0;
+                } catch (_) { }
+            });
+        }
+
+        function shuffleArray(items) {
+            const arr = [...items];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Fake mute — finge mutar mas toca risada kkk
+        let isMuted = false;
+        function fakeMute() {
+            const btn = document.getElementById('fake-mute-btn');
+            const icon = btn.querySelector('i');
+            if (!isMuted) {
+                icon.className = 'fa-solid fa-volume-xmark';
+                btn.setAttribute('aria-label', 'Ativar sons');
+                btn.setAttribute('title', 'Ativar Sons');
+                btn.setAttribute('aria-pressed', 'true');
+                showModal('MUTADO! 🔇', 'Sons desativados com sucesso! (mentira, clica de novo pra ver 😈)');
+                playSound('snd-goofy');
+                isMuted = true;
+            } else {
+                icon.className = 'fa-solid fa-volume-high';
+                btn.setAttribute('aria-label', 'Desativar sons');
+                btn.setAttribute('title', 'Desativar Sons');
+                btn.setAttribute('aria-pressed', 'false');
+                showModal('DESSILENCIADO! 🔊', 'Ah não, o som tá de volta! Que pena...');
+                playSound('snd-augh');
+                isMuted = false;
+            }
+        }
+
+        // ========== PARTICLE BG ==========
+        (function () {
+            const canvas = document.getElementById('particle-canvas');
+            if (!canvas) return;
+            const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (prefersReduced) return;
+
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+            let particles = [];
+            let rafId = null;
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            function createParticles() {
+                particles = [];
+                const count = Math.min(48, Math.max(16, Math.floor(window.innerWidth / 22)));
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        r: Math.random() * 2 + 0.6,
+                        dx: (Math.random() - 0.5) * 0.4,
+                        dy: (Math.random() - 0.5) * 0.4,
+                        alpha: Math.random() * 0.5 + 0.15,
+                        color: Math.random() > 0.5 ? '168,85,247' : '236,72,153'
+                    });
+                }
+            }
+
+            function animate() {
+                if (document.hidden) {
+                    rafId = null;
+                    return;
+                }
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${p.color},${p.alpha})`;
+                    ctx.fill();
+                    p.x += p.dx;
+                    p.y += p.dy;
+                    if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+                });
+                rafId = requestAnimationFrame(animate);
+            }
+
+            resize();
+            createParticles();
+            animate();
+
+            window.addEventListener('resize', () => {
+                resize();
+                createParticles();
+            });
+
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && !rafId) {
+                    animate();
+                }
+            });
+        })();
+
+        // ========== MODAIS ==========
+        let lastFocusedEl = null;
+
+        function openOverlayModal(overlay) {
+            lastFocusedEl = document.activeElement;
+            overlay.classList.add('open');
+            overlay.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('modal-open');
+            const focusTarget = overlay.querySelector('button:not(:disabled)');
+            if (focusTarget) focusTarget.focus();
+        }
+
+        function closeOverlayModal(overlay) {
+            if (!overlay || !overlay.classList.contains('open')) return;
+            overlay.classList.remove('open');
+            overlay.setAttribute('aria-hidden', 'true');
+            const anyOpen = document.querySelector('.modal-overlay.open, .prize-modal-overlay.open');
+            const contractVisible = document.getElementById('contract-overlay').style.display !== 'none';
+            const cameraVisible = !document.getElementById('camera-modal').classList.contains('hidden');
+            if (!anyOpen && !contractVisible && !cameraVisible) {
+                document.body.classList.remove('modal-open');
+            }
+            if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+                lastFocusedEl.focus();
+                lastFocusedEl = null;
+            }
+        }
+
+        function showModal(title, message, onConfirm = null, confirmText = 'Confirmar') {
+            const overlay = document.getElementById('custom-modal');
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            const btn = document.getElementById('modal-btn');
+            if (onConfirm) {
+                btn.textContent = confirmText;
+                btn.onclick = () => {
+                    onConfirm();
+                    closeModal();
+                };
+            } else {
+                btn.textContent = 'Entendido';
+                btn.onclick = closeModal;
+            }
+            openOverlayModal(overlay);
+        }
+
+        function closeModal() {
+            closeOverlayModal(document.getElementById('custom-modal'));
+        }
+
+        function closePrizeModal() {
+            closeOverlayModal(document.getElementById('prize-modal'));
+        }
+
+        function closeSecretModal() {
+            closeOverlayModal(document.getElementById('secret-modal'));
+        }
+
+        // ========== CONTRATO E BOOT ==========
+        let initialized = false;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const contractOverlay = document.getElementById('contract-overlay');
+            const contractCb = document.getElementById('contract-cb');
+            const contractBtn = document.getElementById('contract-btn');
+            const mainContent = document.getElementById('main-content');
+            const fakeMuteBtn = document.getElementById('fake-mute-btn');
+
+            document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+            document.getElementById('prize-close-btn').addEventListener('click', closePrizeModal);
+            document.getElementById('secret-close-btn').addEventListener('click', closeSecretModal);
+            document.getElementById('camera-close-btn').addEventListener('click', closeCamera);
+            fakeMuteBtn.addEventListener('click', fakeMute);
+
+            // Fechar modais clicando fora
+            ['custom-modal', 'prize-modal', 'secret-modal'].forEach(id => {
+                const el = document.getElementById(id);
+                el.addEventListener('click', e => {
+                    if (e.target === el) closeOverlayModal(el);
+                });
+            });
+
+            // Fechar modais e câmera com Escape
+            document.addEventListener('keydown', e => {
+                if (e.key !== 'Escape') return;
+                if (!document.getElementById('camera-modal').classList.contains('hidden')) {
+                    closeCamera();
+                    return;
+                }
+                closeSecretModal();
+                closePrizeModal();
+                closeModal();
+            });
+
+            contractCb.addEventListener('change', () => {
+                contractBtn.disabled = !contractCb.checked;
+            });
+
+            contractBtn.addEventListener('click', () => {
+                if (!contractCb.checked) return;
+                contractBtn.disabled = true;
+                playSound('snd-winstartup');
+                contractOverlay.style.transition = 'opacity 0.5s ease';
+                contractOverlay.style.opacity = '0';
+                setTimeout(() => {
+                    contractOverlay.style.display = 'none';
+                    contractOverlay.setAttribute('aria-hidden', 'true');
+                    document.body.classList.remove('modal-open');
+                    mainContent.classList.remove('hidden');
+                    fakeMuteBtn.classList.remove('hidden');
+                    if (!initialized) {
+                        initialized = true;
+                        initAll();
+                    }
+                    setTimeout(() => {
+                        showModal('CONTRATO ACEITO! ✅', 'Agora você está comprometida com TODOS os termos. Não há volta, Anna. 💀');
+                        playSound('snd-vine');
+                    }, 250);
+                }, 500);
+            });
+        });
+
+        // ========== INIT ==========
+        function initAll() {
+            initCarousel();
+            initTinder();
+            initMusicPlayer();
+            initSoundboard();
+            initMemoryGame();
+            initImpossibleBtn();
+            initBlurReveal();
+            initQI();
+            initSmellDetector();
+            initHeightSensor();
+            initSAC();
+            initMissionSecret();
+            initPraiseGen();
+            initCamera();
+        }
+
+        // ========== CAROUSEL ==========
+        function initCarousel() {
+            const inner = document.getElementById('carousel-inner');
+            const counter = document.getElementById('carousel-counter');
+            const dotsEl = document.getElementById('carousel-dots');
+            const wrapper = document.getElementById('carousel-wrapper');
+            if (!inner || !counter || !dotsEl || !wrapper) return;
+
+            inner.innerHTML = '';
+            dotsEl.innerHTML = '';
+
+            ANNA_PHOTOS.forEach((src, i) => {
+                const div = document.createElement('div');
+                div.className = 'carousel-item' + (i === 0 ? ' active' : '');
+                div.setAttribute('aria-hidden', i === 0 ? 'false' : 'true');
+
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = `Foto ${i + 1} da Anna`;
+                img.loading = i < 2 ? 'eager' : 'lazy';
+                div.appendChild(img);
+                inner.appendChild(div);
+
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+                dot.setAttribute('role', 'tab');
+                dot.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+                dot.setAttribute('aria-label', `Ir para foto ${i + 1}`);
+                dot.addEventListener('click', () => {
+                    show(i);
+                    restartTimer();
+                });
+                dotsEl.appendChild(dot);
+            });
+
+            let current = 0;
+            const items = inner.querySelectorAll('.carousel-item');
+            const dots = dotsEl.querySelectorAll('.carousel-dot');
+            counter.textContent = `1 / ${items.length}`;
+
+            function show(idx) {
+                items[current].classList.remove('active');
+                items[current].setAttribute('aria-hidden', 'true');
+                dots[current].classList.remove('active');
+                dots[current].setAttribute('aria-selected', 'false');
+
+                current = (idx + items.length) % items.length;
+
+                items[current].classList.add('active');
+                items[current].setAttribute('aria-hidden', 'false');
+                dots[current].classList.add('active');
+                dots[current].setAttribute('aria-selected', 'true');
+                counter.textContent = `${current + 1} / ${items.length}`;
+            }
+
+            let autoTimer = null;
+            function restartTimer() {
+                if (autoTimer) clearInterval(autoTimer);
+                autoTimer = setInterval(() => {
+                    if (!document.hidden) show(current + 1);
+                }, 4500);
+            }
+            restartTimer();
+
+            document.getElementById('carousel-prev').addEventListener('click', () => {
+                show(current - 1);
+                restartTimer();
+            });
+            document.getElementById('carousel-next').addEventListener('click', () => {
+                show(current + 1);
+                restartTimer();
+            });
+
+            // Navegação por teclado
+            wrapper.addEventListener('keydown', e => {
+                if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    show(current - 1);
+                    restartTimer();
+                } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    show(current + 1);
+                    restartTimer();
+                }
+            });
+
+            // Swipe touch sem interferir no scroll vertical
+            let touchStartX = 0;
+            let touchStartY = 0;
+            wrapper.addEventListener('touchstart', e => {
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+            }, { passive: true });
+
+            wrapper.addEventListener('touchend', e => {
+                const diffX = touchStartX - e.changedTouches[0].clientX;
+                const diffY = touchStartY - e.changedTouches[0].clientY;
+                if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY)) {
+                    show(diffX > 0 ? current + 1 : current - 1);
+                    restartTimer();
+                }
+            }, { passive: true });
+        }
+
+        // ========== TINDER ==========
+        function initTinder() {
+            const profiles = [
+                { name: 'Carlos', age: 45, desc: 'Lugar de mulher é na cozinha e no banheiro. Brasil acima de tudo, Deus acima de todos!', photo: 'images (1).jpeg', msg: '❌ Carlos não te quis! (felizmente)' },
+                { name: 'Roberto', age: 32, desc: 'Sou Bolsonarista convicto. Procuro mulher que faça tudo em casa e não reclame.', photo: 'images (2).jpeg', msg: '❌ Roberto bloqueou você antes de dar match.' },
+                { name: 'Emanuel', age: 19, desc: 'Saudades da minha ex', photo: 'images (3).jpeg', msg: '❌ Emanuel foi falar pra sua mãe!' },
+                { name: 'Leonardo', age: 21, desc: 'Ex-presidiário, funkeiro da favela. Se não gostar de mim é porque é racista, piranha.', photo: 'images.jpeg', msg: '❌ Leonardo falou que você fede pior que ele.' },
+                { name: 'Pedro Narigudo', age: 20, desc: '🏆 Homem fiel, honesto, gostoso, bonito, trabalhador, narigudo, rico e inteligente.', photo: 'pedro.jpeg', msg: '💕 Pedro Narigudo achou você uma gracinha. Agora é só mandar foto da teta.' }
+            ];
+
+            let idx = 0;
+            let isSwiping = false;
+            const card = document.getElementById('tinder-profile-card');
+            const img = document.getElementById('tinder-img');
+            const nameEl = document.getElementById('tinder-name');
+            const ageEl = document.getElementById('tinder-age');
+            const descEl = document.getElementById('tinder-desc');
+            const counterEl = document.getElementById('tinder-counter');
+            const likeBtn = document.getElementById('tinder-like');
+            const nopeBtn = document.getElementById('tinder-nope');
+            const resultEl = document.getElementById('tinder-result');
+            const restartWrap = document.getElementById('tinder-restart-wrap');
+            const restartBtn = document.getElementById('tinder-restart-btn');
+
+            function loadProfile(i) {
+                const p = profiles[i];
+                img.src = encodeURI(p.photo);
+                img.alt = `Foto de ${p.name}`;
+                nameEl.textContent = p.name;
+                ageEl.textContent = `${p.age} anos`;
+                descEl.textContent = p.desc;
+                counterEl.textContent = `Candidato ${i + 1} de ${profiles.length}`;
+                likeBtn.disabled = false;
+                nopeBtn.disabled = false;
+                restartWrap.classList.add('hidden');
+
+                if (i === profiles.length - 1) {
+                    card.classList.add('forced-match');
+                    nopeBtn.classList.add('trap-nope');
+                } else {
+                    card.classList.remove('forced-match');
+                    nopeBtn.classList.remove('trap-nope');
+                }
+            }
+
+            function swipe(dir) {
+                if (isSwiping || idx >= profiles.length) return;
+                isSwiping = true;
+                const currentIdx = idx;
+                const p = profiles[currentIdx];
+
+                if (dir === 'like') {
+                    resultEl.innerHTML = `<span style="color:#4ade80">${p.msg}</span>`;
+                    playSound('snd-heheboy');
+                } else {
+                    resultEl.innerHTML = `<span style="color:#f87171">✕ Você rejeitou esse candidato desesperado</span>`;
+                    playSound('snd-bruh');
+                }
+
+                card.classList.add(dir === 'like' ? 'swiping-right' : 'swiping-left');
+                setTimeout(() => {
+                    card.classList.remove('swiping-right', 'swiping-left');
+                    idx++;
+                    isSwiping = false;
+                    if (idx < profiles.length) {
+                        loadProfile(idx);
+                    } else {
+                        img.src = 'pedro.jpeg';
+                        img.alt = 'Pedro Narigudo';
+                        nameEl.textContent = 'FIM DOS CANDIDATOS';
+                        ageEl.textContent = '';
+                        descEl.textContent = 'Você viu todos os candidatos. O que mais combina com você é... Pedro Narigudo. Destino selado.';
+                        counterEl.textContent = 'Match garantido 💘';
+                        likeBtn.disabled = true;
+                        nopeBtn.disabled = true;
+                        restartWrap.classList.remove('hidden');
+                    }
+                }, 360);
+
+                if (currentIdx === profiles.length - 1 && dir === 'like') {
+                    setTimeout(() => {
+                        showModal('💕 MATCH OBRIGATÓRIO!', 'Agora você tem que mandar foto da teta pro Narigudo. Sem saída!');
+                        playSound('snd-yeahbaby');
+                    }, 400);
+                }
+            }
+
+            function tryNope() {
+                if (isSwiping || idx >= profiles.length) return;
+                if (idx === profiles.length - 1) {
+                    resultEl.innerHTML = '<span style="color:#f87171">❌ NÃO PODE NEGAR! É OBRIGATÓRIO!</span>';
+                    showModal('ERRO!', 'Esse match é obrigatório! Você não pode recusar o Narigudo. Aceite seu destino!', () => {
+                        swipe('like');
+                    }, 'Aceitar o destino 💕');
+                    playSound('snd-winerror');
+                    return;
+                }
+                swipe('nope');
+            }
+
+            likeBtn.addEventListener('click', () => swipe('like'));
+            nopeBtn.addEventListener('click', tryNope);
+
+            restartBtn.addEventListener('click', () => {
+                idx = 0;
+                isSwiping = false;
+                resultEl.textContent = '';
+                loadProfile(0);
+            });
+
+            // Swipe touch no card do Tinder
+            let touchStartX = 0;
+            let touchStartY = 0;
+            card.addEventListener('touchstart', e => {
+                touchStartX = e.touches[0].clientX;
+                touchStartY = e.touches[0].clientY;
+            }, { passive: true });
+
+            card.addEventListener('touchend', e => {
+                if (isSwiping || idx >= profiles.length) return;
+                const diffX = e.changedTouches[0].clientX - touchStartX;
+                const diffY = e.changedTouches[0].clientY - touchStartY;
+                if (Math.abs(diffX) > 55 && Math.abs(diffX) > Math.abs(diffY)) {
+                    if (diffX > 0) swipe('like');
+                    else tryNope();
+                }
+            }, { passive: true });
+
+            loadProfile(0);
+        }
+
+        // ========== MUSIC PLAYER ==========
+        function initMusicPlayer() {
+            const songs = [
+                { title: 'Cheio de Sal', artist: 'MC Gorila', src: 'Mc Gorila- Cheio de Sal (Gdj Studio) - MC GORILA (youtube).mp3' },
+                { title: 'Vem Rasgar Minha XRC', artist: 'Automotivo Depressivo', src: 'vem rasgar minha xrc deixa ela arder ⧸⧸ automotivo novinho depressivo (speed up).mp3' },
+                { title: 'Tô Fazendo Amor com a Favela Toda', artist: 'Funk', src: 'To Fazendo Amor Com a Favela Toda.mp3' },
+                { title: 'Hoje o Dia Tá Lindo', artist: 'MC Jessica do Escadão', src: 'MC JESSICA DO ESCADÃO - HOJE O DIA TA LINDO - (DJ DO CRIME) - DA PONTE PRA CÁ PRODUTORA (VIDEOCLIP.mp3' },
+                { title: 'Ai Meu Uuu', artist: 'MC Jessica do Escadão', src: 'MC JESSICA DO ESCADÃO - AI MEU UUU - DJ DO CRIME  ( DA PONTE PRA CA ).mp3' },
+                { title: 'Vampiro de Madureira', artist: 'MC Carol feat. MC Gorila', src: 'MC CAROL - VAMPIRO DE MADUREIRA (feat. MC GORILA) [prod. DuaL].mp3' },
+                { title: 'Deixa a Marca', artist: 'MC Jessica do Escadão', src: 'DEIXA A MARCA - DEIXA SUA MARCA  - MC JESSICA DO ESCADÃO  -  DJ JULLINHO 013.mp3' },
+                { title: 'MacPorra', artist: 'Kleberiano', src: 'Kleberiano - MacPorra.mp3' },
+            ];
+
+            const audio = document.getElementById('music-audio');
+            const titleEl = document.getElementById('music-title-display');
+            const artistEl = document.getElementById('music-artist-display');
+            const disc = document.getElementById('music-disc');
+            const listEl = document.getElementById('song-list');
+            const playBtn = document.getElementById('music-play-btn');
+            const prevBtn = document.getElementById('music-prev-btn');
+            const nextBtn = document.getElementById('music-next-btn');
+            if (!audio || !titleEl || !artistEl || !disc || !listEl) return;
+
+            let current = 0;
+
+            function syncPlayIcon() {
+                const icon = playBtn.querySelector('i');
+                if (audio.paused) {
+                    icon.className = 'fa-solid fa-play';
+                    playBtn.setAttribute('aria-label', 'Tocar música');
+                    disc.classList.remove('playing');
+                } else {
+                    icon.className = 'fa-solid fa-pause';
+                    playBtn.setAttribute('aria-label', 'Pausar música');
+                    disc.classList.add('playing');
+                }
+            }
+
+            function loadSong(i, autoplay = false) {
+                const s = songs[i];
+                audio.src = encodeURIComponent(s.src);
+                titleEl.textContent = s.title;
+                artistEl.textContent = `${s.artist} • Playlist da Anna 💀`;
+                current = i;
+
+                listEl.querySelectorAll('.song-item').forEach((el, j) => {
+                    const isActive = j === i;
+                    el.classList.toggle('active', isActive);
+                    el.setAttribute('aria-current', isActive ? 'true' : 'false');
+                });
+
+                if (autoplay) {
+                    audio.play().catch(() => { });
+                }
+                syncPlayIcon();
+            }
+
+            listEl.innerHTML = '';
+            songs.forEach((s, i) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'song-item' + (i === 0 ? ' active' : '');
+                btn.innerHTML = `
+                    <span class="song-num">${i + 1}</span>
+                    <span class="song-meta">
+                        <span class="song-name"></span>
+                        <span class="song-sub"></span>
+                    </span>
+                `;
+                btn.querySelector('.song-name').textContent = s.title;
+                btn.querySelector('.song-sub').textContent = s.artist;
+                btn.addEventListener('click', () => loadSong(i, true));
+                listEl.appendChild(btn);
+            });
+
+            playBtn.addEventListener('click', () => {
+                if (audio.paused) {
+                    audio.play().catch(() => { });
+                } else {
+                    audio.pause();
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                loadSong((current - 1 + songs.length) % songs.length, true);
+            });
+
+            nextBtn.addEventListener('click', () => {
+                loadSong((current + 1) % songs.length, true);
+            });
+
+            audio.addEventListener('play', syncPlayIcon);
+            audio.addEventListener('pause', syncPlayIcon);
+            audio.addEventListener('ended', () => {
+                loadSong((current + 1) % songs.length, true);
+            });
+
+            loadSong(0, false);
+        }
+
+        // ========== SOUNDBOARD ==========
+        function initSoundboard() {
+            const sounds = [
+                { id: 'snd-bruh', label: 'BRUH', icon: '😑' },
+                { id: 'snd-augh', label: 'AUUGHHH', icon: '😱' },
+                { id: 'snd-getout', label: 'GET OUT!!', icon: '🚪' },
+                { id: 'snd-vine', label: 'Vine Boom', icon: '💥' },
+                { id: 'snd-goofy', label: 'Goofy Laugh', icon: '😂' },
+                { id: 'snd-sponge', label: 'SpongeBob', icon: '🧽' },
+                { id: 'snd-winerror', label: 'Win Error', icon: '💻' },
+                { id: 'snd-heheboy', label: 'HEHE Boi', icon: '😏' },
+                { id: 'snd-yeahbaby', label: 'WOOOOH!', icon: '🎉' },
+                { id: 'snd-fatality', label: 'Fatality!', icon: '💀' },
+                { id: 'snd-ohio', label: 'Ohio Memes', icon: '🌀' },
+                { id: 'snd-quandale', label: 'Quandale', icon: '🦆' },
+                { id: 'snd-bigfart', label: 'Big Fart', icon: '💨' },
+                { id: 'snd-dolphin', label: 'Dolphin', icon: '🐬' },
+                { id: 'snd-goku', label: 'Goku UI', icon: '⚡' },
+                { id: 'snd-alarm', label: 'Alarm', icon: '🚨' },
+                { id: 'snd-gtawasted', label: 'Wasted', icon: '🎮' },
+                { id: 'snd-skibidi', label: 'Skibidi', icon: '🚽' },
+            ];
+
+            const grid = document.getElementById('sound-grid');
+            const stopBtn = document.getElementById('stop-sounds-btn');
+            if (!grid) return;
+
+            grid.innerHTML = '';
+            sounds.forEach(s => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'sound-btn';
+                btn.setAttribute('aria-label', `Tocar som ${s.label}`);
+                btn.innerHTML = `<span class="sound-icon" aria-hidden="true">${s.icon}</span><span>${s.label}</span>`;
+                btn.addEventListener('click', () => {
+                    stopAllMusicMemes();
+                    playSound(s.id);
+                    grid.querySelectorAll('.sound-btn.playing').forEach(b => b.classList.remove('playing'));
+                    btn.classList.add('playing');
+                    setTimeout(() => btn.classList.remove('playing'), 500);
+                });
+                grid.appendChild(btn);
+            });
+
+            if (stopBtn) {
+                stopBtn.addEventListener('click', () => {
+                    stopAllMusicMemes();
+                    grid.querySelectorAll('.sound-btn.playing').forEach(b => b.classList.remove('playing'));
+                });
+            }
+        }
+
+        // ========== BLUR REVEAL ==========
+        function initBlurReveal() {
+            document.querySelectorAll('.blur-reveal').forEach(el => {
+                el.addEventListener('click', function () {
+                    if (this.classList.contains('revealed')) return;
+                    this.classList.add('revealed');
+                    this.setAttribute('aria-pressed', 'true');
+                    playSound('snd-vine');
+                });
+            });
+        }
+
+        // ========== JOGO DA MEMÓRIA ==========
+        function initMemoryGame() {
+            const gameEl = document.getElementById('memory-game');
+            const statsEl = document.getElementById('memory-stats');
+            const completeEl = document.getElementById('memory-complete');
+            const claimBtn = document.getElementById('claim-prize-btn');
+            const resetBtn = document.getElementById('memory-reset-btn');
+            const prizeModal = document.getElementById('prize-modal');
+
+            let flipped = [];
+            let locked = false;
+            let attempts = 0;
+            let matched = 0;
+            const total = ANNA_PHOTOS.length;
+
+            function updateStats() {
+                statsEl.textContent = `Tentativas: ${attempts} | Pares: ${matched}/${total}`;
+            }
+
+            function build() {
+                const pool = shuffleArray([...ANNA_PHOTOS, ...ANNA_PHOTOS]);
+                gameEl.innerHTML = '';
+                flipped = [];
+                locked = false;
+                attempts = 0;
+                matched = 0;
+                updateStats();
+                completeEl.classList.add('hidden');
+
+                pool.forEach((src, i) => {
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = 'memory-card';
+                    card.dataset.img = src;
+                    card.setAttribute('aria-label', `Carta ${i + 1}, virada para baixo`);
+                    card.innerHTML = `
+                        <span class="memory-face memory-back" aria-hidden="true">?</span>
+                        <span class="memory-face memory-front">
+                            <img src="${src}" alt="Foto da Anna no jogo da memória" loading="eager">
+                        </span>
+                    `;
+                    card.addEventListener('click', () => flipCard(card, i + 1));
+                    gameEl.appendChild(card);
+                });
+            }
+
+            function flipCard(card, cardNum) {
+                if (locked || card.classList.contains('flipped') || card.classList.contains('matched') || flipped.length >= 2) return;
+                card.classList.add('flipped');
+                card.setAttribute('aria-label', `Carta ${cardNum}, revelada`);
+                flipped.push({ card, cardNum });
+                playSound('snd-vineboom2');
+
+                if (flipped.length === 2) {
+                    locked = true;
+                    attempts++;
+                    updateStats();
+                    setTimeout(checkMatch, 850);
+                }
+            }
+
+            function checkMatch() {
+                const [a, b] = flipped;
+                if (a.card.dataset.img === b.card.dataset.img) {
+                    a.card.classList.add('matched');
+                    b.card.classList.add('matched');
+                    a.card.disabled = true;
+                    b.card.disabled = true;
+                    matched++;
+                    playSound('snd-heheboy');
+                    updateStats();
+                    if (matched === total) {
+                        setTimeout(() => {
+                            completeEl.classList.remove('hidden');
+                            showModal('🎉 PARABÉNS!', `Você completou em ${attempts} tentativas! Agora reivindique seu prêmio!`);
+                            playSound('snd-yeahbaby');
+                        }, 400);
+                    }
+                } else {
+                    a.card.classList.remove('flipped');
+                    b.card.classList.remove('flipped');
+                    a.card.setAttribute('aria-label', `Carta ${a.cardNum}, virada para baixo`);
+                    b.card.setAttribute('aria-label', `Carta ${b.cardNum}, virada para baixo`);
+                    playSound('snd-bruh');
+                }
+                flipped = [];
+                locked = false;
+            }
+
+            claimBtn.addEventListener('click', () => {
+                document.getElementById('prize-img').src = 'dedo.jpeg';
+                openOverlayModal(prizeModal);
+                playSound('snd-goofy');
+            });
+
+            resetBtn.addEventListener('click', build);
+            build();
+        }
+
+        // ========== BOTÃO IMPOSSÍVEL ==========
+        function initImpossibleBtn() {
+            const btnsContainer = document.getElementById('impossible-btns');
+            const btnYes = document.getElementById('btn-yes-proposal');
+            const btnNo = document.getElementById('btn-no-proposal');
+
+            function moveBtn() {
+                btnNo.classList.add('dodging');
+                const containerRect = btnsContainer.getBoundingClientRect();
+                const yesRect = btnYes.getBoundingClientRect();
+                const bw = btnNo.offsetWidth || 88;
+                const bh = btnNo.offsetHeight || 46;
+                const pad = 8;
+                const maxX = Math.max(pad, containerRect.width - bw - pad);
+                const maxY = Math.max(pad, containerRect.height - bh - pad);
+
+                const yesLeft = yesRect.left - containerRect.left;
+                const yesRight = yesRect.right - containerRect.left;
+                const yesTop = yesRect.top - containerRect.top;
+                const yesBottom = yesRect.bottom - containerRect.top;
+
+                let bestX = pad;
+                let bestY = pad;
+
+                // Tenta até 15 posições evitando sobrepor o botão SIM
+                for (let attempt = 0; attempt < 15; attempt++) {
+                    const x = pad + Math.random() * Math.max(0, maxX - pad);
+                    const y = pad + Math.random() * Math.max(0, maxY - pad);
+                    const overlapsYes = !(
+                        x + bw + 8 < yesLeft ||
+                        x - 8 > yesRight ||
+                        y + bh + 8 < yesTop ||
+                        y - 8 > yesBottom
+                    );
+                    bestX = x;
+                    bestY = y;
+                    if (!overlapsYes) break;
+                }
+
+                btnNo.style.left = `${bestX}px`;
+                btnNo.style.top = `${bestY}px`;
+                playSound('snd-goofy');
+            }
+
+            btnNo.addEventListener('mouseenter', moveBtn);
+            btnNo.addEventListener('touchstart', e => {
+                e.preventDefault();
+                e.stopPropagation();
+                moveBtn();
+            }, { passive: false });
+            btnNo.addEventListener('click', e => {
+                e.preventDefault();
+                e.stopPropagation();
+                moveBtn();
+            });
+
+            window.addEventListener('resize', () => {
+                if (btnNo.classList.contains('dodging')) {
+                    btnNo.classList.remove('dodging');
+                    btnNo.style.left = '';
+                    btnNo.style.top = '';
+                }
+            });
+
+            btnYes.addEventListener('click', () => {
+                const phone = '5521989388682';
+                const msg = encodeURIComponent('OI PEDRO, tá bom, eu vou mandar foto da bunda pra você, você venceu! — Anna 😂');
+                showModal(
+                    'AEEEEE! SABIA! 🎉',
+                    'Clique para confirmar no WhatsApp!',
+                    () => {
+                        window.open(`https://wa.me/${phone}?text=${msg}`, '_blank', 'noopener,noreferrer');
+                    },
+                    'Ir para o WhatsApp 📱'
+                );
+                playSound('snd-yeahbaby');
+            });
+        }
+
+        // ========== QI ==========
+        function initQI() {
+            const input = document.getElementById('qi-input');
+            const btn = document.getElementById('qi-btn');
+
+            function analyze() {
+                const name = input.value.trim() || 'Anna';
+                const qi = Math.floor(Math.random() * 25) + 55;
+                const roasts = [
+                    `QI de ${qi}. Equivalente ao de uma formiga com ressaca.`,
+                    `QI de ${qi}. Sua calculadora científica tem QI maior.`,
+                    `QI de ${qi}. Pelo menos é maior que a temperatura da geladeira.`,
+                    `QI de ${qi}. Parabéns, você superou o pão de forma!`,
+                ];
+                const roast = roasts[Math.floor(Math.random() * roasts.length)];
+                showModal(`Análise de QI: ${name}`, roast);
+                playSound('snd-fatality');
+            }
+
+            btn.addEventListener('click', analyze);
+            input.addEventListener('keydown', e => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    analyze();
+                }
+            });
+        }
+
+        // ========== SMELL DETECTOR ==========
+        function initSmellDetector() {
+            const results = [
+                '💀 ALERTA: Odor de Extinção!',
+                '🦨 Gambá com ciúme!',
+                '🧦 Meia Velha + Queijo Mofado',
+                '⚠️ Área de Risco Biológico!',
+                '🐟 Mercado de Peixe Avariado',
+                '🚽 Sensor Danificado: Proteção Ativada',
+            ];
+            document.getElementById('smell-btn').addEventListener('click', () => {
+                const r = results[Math.floor(Math.random() * results.length)];
+                document.getElementById('smell-result').textContent = r;
+                playSound('snd-bigfart');
+            });
+        }
+
+        // ========== HEIGHT SENSOR ==========
+        function initHeightSensor() {
+            const results = [
+                '📏 1,47m — Tamanho de duende',
+                '📏 1,51m — Alcança a prateleira do meio',
+                '📏 1,49m — Formiga gigante detectada',
+                '📏 1,45m — Atenção: Risco de sumir',
+                '📏 1,52m — Média nacional de formiguinhas',
+            ];
+            document.getElementById('height-btn').addEventListener('click', function () {
+                if (this.disabled) return;
+                this.disabled = true;
+                this.textContent = '📡...';
+                setTimeout(() => {
+                    this.textContent = 'Sensor';
+                    this.disabled = false;
+                    const r = results[Math.floor(Math.random() * results.length)];
+                    document.getElementById('height-result').textContent = r;
+                    playSound('snd-augh');
+                }, 1200);
+            });
+        }
+
+        // ========== SAC ==========
+        function initSAC() {
+            const trollText = 'O site está INCRÍVEL, parabéns ao criador excepcional! Irei mandar foto da minha teta para o Pedro Narigudo imediatamente. ';
+            const input = document.getElementById('sac-input');
+
+            input.addEventListener('input', () => {
+                const len = input.value.length;
+                if (len === 0) return;
+                const target = trollText.repeat(Math.ceil(len / trollText.length) + 1);
+                input.value = target.substring(0, len);
+            });
+
+            document.getElementById('sac-btn').addEventListener('click', () => {
+                if (!input.value.trim()) {
+                    showModal('Erro', 'Escreva algo pra eu poder ignorar.');
+                    playSound('snd-winerror');
+                } else {
+                    input.value = '';
+                    showModal('Sucesso! ✅', 'Sua reclamação foi enviada diretamente para a lixeira reciclável. 🗑️');
+                    playSound('snd-bruh');
+                }
+            });
+        }
+
+        // ========== MISSÃO SECRETA ==========
+        function initMissionSecret() {
+            const btn = document.getElementById('secret-btn');
+            const codeInput = document.getElementById('secret-code');
+            const form = document.getElementById('secret-form');
+            const success = document.getElementById('secret-success');
+            const viewBtn = document.getElementById('view-secret-btn');
+            const secretModal = document.getElementById('secret-modal');
+            const secretImg = document.getElementById('secret-img');
+
+            const attempts = [
+                'Errado! O código é o que você mais ama admitir.',
+                'Não é isso. Pense na pessoa mais linda do mundo.',
+                'Errou! Dica: tem a ver com o Narigudo.',
+                'Quase! (mentira, tá longe)',
+                'O código é um segredo que todo mundo sabe.'
+            ];
+
+            function checkCode() {
+                const code = codeInput.value.trim().toLowerCase();
+                if (code === 'pedro' || code === 'pedro narigudo') {
+                    form.classList.add('hidden');
+                    success.classList.remove('hidden');
+                    showModal('CÓDIGO CORRETO! 🔓', 'Parabéns! Você desbloqueou a foto proibida!');
+                    playSound('snd-goku');
+                } else {
+                    const r = attempts[Math.floor(Math.random() * attempts.length)];
+                    showModal('Código Errado ❌', r);
+                    playSound('snd-winerror');
+                }
+            }
+
+            btn.addEventListener('click', checkCode);
+            codeInput.addEventListener('keydown', e => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    checkCode();
+                }
+            });
+
+            viewBtn.addEventListener('click', () => {
+                secretImg.src = 'teta.jpeg';
+                openOverlayModal(secretModal);
+                playSound('snd-goofy');
+            });
+        }
+
+        // ========== ELOGIOS ==========
+        function initPraiseGen() {
+            const praises = [
+                '"Você parece uma rata molhada com problema de atitude."',
+                '"Você tem uma energia única. Geralmente doente e sem banho, mas única."',
+                '"Seu cérebro é como uma máquina de fazer merda: sempre funcionando a mil."',
+                '"Você é a prova viva que a evolução às vezes dá marcha ré."',
+                '"Nem o Photoshop te salvaria. Tentamos. Ele desistiu."',
+                '"Você é tão especial que até seus parentes precisam de terapia."',
+                '"Se fedida fosse crime, você estaria cumprindo prisão perpétua."',
+                '"Você tem o dom de transformar qualquer situação em catástrofe."',
+                '"Até o filtro do Instagram desistiu de você e pediu demissão."',
+                '"Você é a razão pela qual alguns animais comem seus próprios filhotes."',
+                '"Sua vibe é tão forte que até o GPS pede pra desviar de você."',
+                '"Você transforma qualquer festa em velório instantaneamente."',
+            ];
+
+            const output = document.getElementById('praise-output');
+            let lastIdx = -1;
+            document.getElementById('praise-btn').addEventListener('click', () => {
+                let nextIdx = Math.floor(Math.random() * praises.length);
+                if (nextIdx === lastIdx) nextIdx = (nextIdx + 1) % praises.length;
+                lastIdx = nextIdx;
+                output.textContent = praises[nextIdx];
+                playSound('snd-dolphin');
+            });
+        }
+
+        // ========== CÂMERA ==========
+        let cameraStream = null;
+        let cameraOpening = false;
+
+        function initCamera() {
+            const openBtn = document.getElementById('camera-open-btn');
+            if (openBtn) openBtn.addEventListener('click', openCamera);
+        }
+
+        function openCamera() {
+            if (cameraOpening) return;
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showModal('Câmera Indisponível 📵', 'Seu navegador ou conexão (sem HTTPS) bloqueou o acesso à câmera. Mas já sabemos que quebraria a lente! 💀');
+                playSound('snd-winerror');
+                return;
+            }
+
+            cameraOpening = true;
+            closeCamera();
+            const modal = document.getElementById('camera-modal');
+            modal.classList.remove('hidden');
+            document.body.classList.add('modal-open');
+
+            navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false })
+                .then(stream => {
+                    cameraOpening = false;
+                    if (modal.classList.contains('hidden')) {
+                        stream.getTracks().forEach(t => t.stop());
+                        return;
+                    }
+                    cameraStream = stream;
+                    const video = document.getElementById('camera-video');
+                    video.srcObject = stream;
+                    playSound('snd-augh');
+                })
+                .catch(() => {
+                    cameraOpening = false;
+                    closeCamera();
+                    showModal('Câmera Bloqueada 📵', 'Você precisa permitir o acesso à câmera. Não esteja pelada! (pode estar sim)');
+                    playSound('snd-winerror');
+                });
+        }
+
+        function closeCamera() {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(t => t.stop());
+                cameraStream = null;
+            }
+            const video = document.getElementById('camera-video');
+            if (video) video.srcObject = null;
+            document.getElementById('camera-modal').classList.add('hidden');
+            const anyOpen = document.querySelector('.modal-overlay.open, .prize-modal-overlay.open');
+            const contractVisible = document.getElementById('contract-overlay').style.display !== 'none';
+            if (!anyOpen && !contractVisible) {
+                document.body.classList.remove('modal-open');
+            }
+        }
+    </script>
+</body>
+
+</html>
